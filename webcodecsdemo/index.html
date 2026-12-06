@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screen recorder demo</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem; }
+    button { margin: 0 .5rem .5rem 0; padding: .65rem 1rem; }
+    #status { min-height: 1.5em; }
+    video { display: block; width: 100%; max-height: 55vh; background: #111; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Hi 👋</h1>
+  <p>Choose a screen or window to record. Recording stays in this browser tab.</p>
+
+  <button id="start">Record</button>
+  <button id="stop" disabled>Stop</button>
+  <button id="download" disabled>Download MP4</button>
+  <p id="status">Ready.</p>
+  <video id="preview" autoplay muted playsinline></video>
+
+  <script type="module">
+    import { Muxer, ArrayBufferTarget } from
+      "https://esm.sh/mp4-muxer@5";
+
+    const startBtn = document.querySelector("#start");
+    const stopBtn = document.querySelector("#stop");
+    const downloadBtn = document.querySelector("#download");
+    const status = document.querySelector("#status");
+    const preview = document.querySelector("#preview");
+
+    let stream, encoder, muxer, canvas, ctx, rafId;
+    let recording = false;
+    let startedAt = 0;
+    let lastTimestamp = -1;
+    let frameCount = 0;
+    let outputBlob = null;
+
+    function setStatus(message) {
+      status.textContent = message;
+    }
+
+    function cleanupStream() {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
+      }
+      preview.srcObject = null;
+    }
+
+    async function finishRecording() {
+      if (!recording) return;
+      recording = false;
+      cancelAnimationFrame(rafId);
+      stopBtn.disabled = true;
+
+      try {
+        await encoder.flush();
+        encoder.close();
+        muxer.finalize();
+
+        outputBlob = new Blob([muxer.target.buffer], { type: "video/mp4" });
+        downloadBtn.disabled = false;
+        setStatus(`Done. ${frameCount} frames recorded; MP4 is ready to download.`);
+      } catch (error) {
+        setStatus(`Could not finish the MP4: ${error.message}`);
+      } finally {
+        cleanupStream();
+        startBtn.disabled = false;
+      }
+    }
+
+    function captureFrame() {
+      if (!recording || preview.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+        if (recording) rafId = requestAnimationFrame(captureFrame);
+        return;
+      }
+
+      ctx.drawImage(preview, 0, 0, canvas.width, canvas.height);
+      const timestamp = Math.max(0, Math.round((performance.now() - startedAt) * 1000));
+
+      // Keep timestamps strictly increasing, even if two frames land very close together.
+      const safeTimestamp = Math.max(timestamp, lastTimestamp + 1);
+      lastTimestamp = safeTimestamp;
+
+      const frame = new VideoFrame(canvas, {
+        timestamp: safeTimestamp,
+        duration: 33_333
+      });
+
+      try {
+        encoder.encode(frame, { keyFrame: frameCount % 60 === 0 });
+        frameCount++;
+      } finally {
+        frame.close();
+      }
+
+      rafId = requestAnimationFrame(captureFrame);
+    }
+
+    startBtn.addEventListener("click", async () => {
+      if (!("VideoEncoder" in window) || !("VideoFrame" in window)) {
+        setStatus("This browser does not support the WebCodecs video encoder.");
+        return;
+      }
+      if (!navigator.mediaDevices?.getDisplayMedia) {
+        setStatus("Screen capture is unavailable here. Use HTTPS or localhost in a supporting browser.");
+        return;
+      }
+
+      startBtn.disabled = true;
+      downloadBtn.disabled = true;
+      outputBlob = null;
+
+      try {
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 30 },
+          audio: false
+        });
+
+        preview.srcObject = stream;
+        await preview.play();
+
+        const source = stream.getVideoTracks()[0].getSettings();
+        const width = Math.max(2, Math.floor(source.width || preview.videoWidth));
+        const height = Math.max(2, Math.floor(source.height || preview.videoHeight));
+
+        const codec = "avc1.42001f"; // H.264 Baseline profile
+        const config = {
+          codec,
+          width,
+          height,
+          bitrate: 5_000_000,
+          framerate: 30
+        };
+
+        const support = await VideoEncoder.isConfigSupported(config);
+        if (!support.supported) {
+          throw new Error("This device/browser does not support the requested H.264 encoder configuration.");
+        }
+
+        muxer = new Muxer({
+          target: new ArrayBufferTarget(),
+          video: { codec: "avc", width, height },
+          fastStart: "in-memory"
+        });
+
+        encoder = new VideoEncoder({
+          output(chunk, metadata) {
+            muxer.addVideoChunk(chunk, metadata);
+          },
+          error(error) {
+            setStatus(`Encoder error: ${error.message}`);
+          }
+        });
+
+        encoder.configure(config);
+        canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        ctx = canvas.getContext("2d", { alpha: false });
+
+        frameCount = 0;
+        lastTimestamp = -1;
+        startedAt = performance.now();
+        recording = true;
+        stopBtn.disabled = false;
+        setStatus("Recording…");
+        rafId = requestAnimationFrame(captureFrame);
+
+        // The browser's built-in sharing indicator also lets the user stop capture.
+        stream.getVideoTracks()[0].addEventListener("ended", finishRecording, { once: true });
+      } catch (error) {
+        cleanupStream();
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        setStatus(`Could not start recording: ${error.message}`);
+      }
+    });
+
+    stopBtn.addEventListener("click", finishRecording);
+
+    downloadBtn.addEventListener("click", () => {
+      if (!outputBlob) return;
+      const url = URL.createObjectURL(outputBlob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "screen-recording.mp4";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>
