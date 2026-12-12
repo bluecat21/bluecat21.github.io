@@ -8,6 +8,7 @@ const statusMessage = document.querySelector("#status");
 
 const passwordAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 let keystoreBlob = null;
+let keystoreAlias = null;
 
 function setStatus(message) {
   statusMessage.textContent = message;
@@ -124,7 +125,7 @@ function downloadKeystore() {
   const url = URL.createObjectURL(keystoreBlob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "beezecall-signing.p12";
+  link.download = `${keystoreAlias}-android-signing.p12`;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   setStatus("Keystore backup downloaded. Store it somewhere safe.");
@@ -150,6 +151,7 @@ generateButton.addEventListener("click", async () => {
     const password = randomPassword(32);
     const keys = await createKeyPair();
     keystoreBlob = createKeystore(keys, alias, password);
+    keystoreAlias = alias;
 
     addSecretField("ANDROID_KEYSTORE_BASE64", await blobToBase64(keystoreBlob));
     addSecretField("ANDROID_KEYSTORE_PASSWORD", password);
@@ -159,6 +161,7 @@ generateButton.addEventListener("click", async () => {
     setStatus("Key generated. Download the backup and save all four values as repository Actions secrets.");
   } catch (error) {
     keystoreBlob = null;
+    keystoreAlias = null;
     generateButton.disabled = false;
     aliasInput.disabled = false;
     setStatus(`Key generation failed: ${error instanceof Error ? error.message : String(error)}. Try again in a current browser.`);
@@ -186,6 +189,7 @@ downloadButton.addEventListener("click", downloadKeystore);
 clearButton.addEventListener("click", () => {
   if (!window.confirm("Clear the generated key values from this page? Make sure you have safely saved the keystore backup and all secrets first.")) return;
   keystoreBlob = null;
+  keystoreAlias = null;
   secretFields.replaceChildren();
   resultSection.hidden = true;
   aliasInput.disabled = false;
