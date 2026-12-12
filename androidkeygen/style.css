@@ -1,0 +1,187 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+header {
+  margin: 0 0 24px;
+}
+
+.eyebrow {
+  color: #536889;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+p {
+  line-height: 1.55;
+}
+
+.notice,
+.panel {
+  margin: 18px 0;
+  padding: 22px;
+  border: 1px solid #d5deeb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 18px #1720330b;
+}
+
+.notice {
+  border-color: #e8c66a;
+  background: #fff9e8;
+}
+
+.notice p,
+.panel > p:first-of-type {
+  margin-bottom: 0;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 650;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #9aa9bd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 6px 0 16px;
+  color: #536276;
+  font-size: 0.9rem;
+}
+
+button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1457c5;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0d449e;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #8db5ff;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+button.secondary {
+  margin: 12px 0 4px;
+  background: #263b59;
+}
+
+button.danger {
+  background: #8d2933;
+}
+
+.status {
+  min-height: 1.5em;
+  margin-bottom: 0;
+  color: #536276;
+}
+
+.secret {
+  margin: 20px 0;
+}
+
+.secret-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.secret-heading label {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.secret-heading button {
+  min-height: 36px;
+  padding: 6px 12px;
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+}
+
+.warning {
+  padding: 12px;
+  border-left: 4px solid #d79916;
+  background: #fff9e8;
+}
+
+footer {
+  margin-top: 24px;
+  color: #536276;
+  font-size: 0.9rem;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .notice,
+  .panel {
+    padding: 17px;
+  }
+}
