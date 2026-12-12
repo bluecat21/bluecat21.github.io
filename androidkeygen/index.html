@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>BreezeCall signing key generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/forge.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">BREEZECALL · OFFLINE TOOL</p>
+      <h1>Generate your APK signing key</h1>
+      <p>Create a private signing keystore and the four values needed by the GitHub Actions workflow. Everything runs in this browser; this page has no network code.</p>
+    </header>
+
+    <section class="notice" aria-label="Important security information">
+      <strong>Keep this key private and backed up.</strong>
+      <p>The downloaded <code>.p12</code> file and the generated values are your app’s signing identity. Anyone who gets them can sign app updates as you. Do not commit them or send them to anyone.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="create-heading">
+      <h2 id="create-heading">1. Create a key</h2>
+      <label for="alias">Key alias</label>
+      <input id="alias" name="alias" type="text" value="beezecall" maxlength="64" autocomplete="off" spellcheck="false">
+      <p class="hint">Use letters, numbers, underscores, or hyphens. Keep the default unless you have a reason to change it.</p>
+      <button id="generate" type="button">Generate signing key</button>
+      <p id="status" class="status" role="status" aria-live="polite">Ready. Keep this page open while the key is generated.</p>
+    </section>
+
+    <section id="results" class="panel" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">2. Save your key and add the GitHub secrets</h2>
+      <p>Download the keystore backup now, then add each value as a repository Actions secret under <strong>Settings → Secrets and variables → Actions</strong>.</p>
+      <button id="download" type="button" class="secondary">Download keystore backup (.p12)</button>
+      <div id="secret-fields"></div>
+      <p class="warning">The store password and key password intentionally match. Save both the downloaded keystore and these values in a secure password manager. If they are lost, future APKs cannot update installs signed with this key.</p>
+      <button id="clear" type="button" class="danger">Clear generated values</button>
+    </section>
+
+    <footer>
+      <p>For maximum assurance, download this repository and open this page locally. It loads only the checked-in <code>node-forge</code> library; it does not save generated values in browser storage.</p>
+    </footer>
+  </main>
+</body>
+</html>
