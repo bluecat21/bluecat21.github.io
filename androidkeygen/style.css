@@ -1,8 +1,48 @@
 :root {
   color-scheme: light;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #172033;
-  background: #f3f6fb;
+  color: var(--text);
+  background: var(--page-bg);
+  --page-bg: #f3f6fb;
+  --text: #172033;
+  --muted: #536276;
+  --eyebrow: #536889;
+  --surface: #fff;
+  --border: #d5deeb;
+  --notice-bg: #fff9e8;
+  --notice-border: #e8c66a;
+  --input-bg: #fff;
+  --input-border: #9aa9bd;
+  --primary: #1457c5;
+  --primary-hover: #0d449e;
+  --secondary: #263b59;
+  --danger: #8d2933;
+  --warning-border: #d79916;
+  --shadow: #1720330b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    color: var(--text);
+    background: var(--page-bg);
+    --page-bg: #101722;
+    --text: #e6edf7;
+    --muted: #a7b5ca;
+    --eyebrow: #a6bbdc;
+    --surface: #192434;
+    --border: #34445b;
+    --notice-bg: #302918;
+    --notice-border: #8c6b24;
+    --input-bg: #111b29;
+    --input-border: #62738c;
+    --primary: #3478e5;
+    --primary-hover: #2868cd;
+    --secondary: #354c6c;
+    --danger: #a83b48;
+    --warning-border: #c28a1c;
+    --shadow: #0006;
+  }
 }
 
 * {
@@ -24,7 +64,7 @@ header {
 }
 
 .eyebrow {
-  color: #536889;
+  color: var(--eyebrow);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -49,15 +89,15 @@ p {
 .panel {
   margin: 18px 0;
   padding: 22px;
-  border: 1px solid #d5deeb;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 18px #1720330b;
+  background: var(--surface);
+  box-shadow: 0 4px 18px var(--shadow);
 }
 
 .notice {
-  border-color: #e8c66a;
-  background: #fff9e8;
+  border-color: var(--notice-border);
+  background: var(--notice-bg);
 }
 
 .notice p,
@@ -75,8 +115,10 @@ input,
 textarea {
   width: 100%;
   padding: 11px 12px;
-  border: 1px solid #9aa9bd;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
   font: inherit;
 }
 
@@ -97,7 +139,7 @@ button {
   padding: 10px 16px;
   border: 0;
   border-radius: 8px;
-  background: #1457c5;
+  background: var(--primary);
   color: #fff;
   font: inherit;
   font-weight: 700;
@@ -105,7 +147,7 @@ button {
 }
 
 button:hover {
-  background: #0d449e;
+  background: var(--primary-hover);
 }
 
 button:focus-visible,
@@ -122,17 +164,17 @@ button:disabled {
 
 button.secondary {
   margin: 12px 0 4px;
-  background: #263b59;
+  background: var(--secondary);
 }
 
 button.danger {
-  background: #8d2933;
+  background: var(--danger);
 }
 
 .status {
   min-height: 1.5em;
   margin-bottom: 0;
-  color: #536276;
+  color: var(--muted);
 }
 
 .secret {
@@ -161,13 +203,13 @@ button.danger {
 
 .warning {
   padding: 12px;
-  border-left: 4px solid #d79916;
-  background: #fff9e8;
+  border-left: 4px solid var(--warning-border);
+  background: var(--notice-bg);
 }
 
 footer {
   margin-top: 24px;
-  color: #536276;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
