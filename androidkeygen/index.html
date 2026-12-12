@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="data:,">
-  <title>BreezeCall signing key generator</title>
+  <title>Android signing key generator</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="vendor/forge.min.js"></script>
   <script defer src="app.js"></script>
@@ -14,7 +14,7 @@
 <body>
   <main>
     <header>
-      <p class="eyebrow">BREEZECALL · OFFLINE TOOL</p>
+      <p class="eyebrow">ANDROID KEY GEN · OFFLINE TOOL</p>
       <h1>Generate your APK signing key</h1>
       <p>Create a private signing keystore and the four values needed by the GitHub Actions workflow. Everything runs in this browser; this page has no network code.</p>
     </header>
@@ -27,7 +27,7 @@
     <section class="panel" aria-labelledby="create-heading">
       <h2 id="create-heading">1. Create a key</h2>
       <label for="alias">Key alias</label>
-      <input id="alias" name="alias" type="text" value="beezecall" maxlength="64" autocomplete="off" spellcheck="false">
+      <input id="alias" name="alias" type="text" value="" maxlength="64" autocomplete="off" spellcheck="false">
       <p class="hint">Use letters, numbers, underscores, or hyphens. Keep the default unless you have a reason to change it.</p>
       <button id="generate" type="button">Generate signing key</button>
       <p id="status" class="status" role="status" aria-live="polite">Ready. Keep this page open while the key is generated.</p>
