@@ -80,6 +80,27 @@
       line-height: 1.25;
     }
 
+    .projects {
+      margin-top: 40px;
+    }
+
+    .projects h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+    }
+
+    .projects ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .projects a {
+      color: var(--accent);
+    }
+
     @keyframes appear {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -115,6 +136,14 @@
   <main>
     <section class="intro" aria-labelledby="welcome">
       <h1 id="welcome">This is the website of bluecat21.</h1>
+    </section>
+    <section class="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <ul>
+        <li><a href="/downloader/">Downloader</a></li>
+        <li><a href="/androidkeygen/">Android Keygen</a></li>
+        <li><a href="/webcodecsdemo/">WebCodecs Demo</a></li>
+      </ul>
     </section>
   </main>
 </body>
